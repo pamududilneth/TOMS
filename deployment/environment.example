@@ -1,0 +1,16 @@
+# Application
+APP_ENV=development
+
+# Frontend
+WEB_PORT=8181
+VITE_API_BASE=/api
+
+# Microsoft Entra
+VITE_ENTRA_CLIENT_ID=
+VITE_ENTRA_TENANT_ID=
+
+# Backend configuration location
+BACKEND_ENV_FILE=/opt/toms/config/development/backend.env
+
+# Google OAuth credentials location
+CREDENTIALS_DIR=/opt/toms/config/development/credentials

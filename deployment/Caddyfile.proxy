@@ -1,0 +1,15 @@
+# TOMS Production
+
+toms.example.com {
+
+    encode gzip
+
+    reverse_proxy 127.0.0.1:8180
+}
+
+
+# Future projects can be added below
+
+# project2.example.com {
+#     reverse_proxy 127.0.0.1:8280
+# }

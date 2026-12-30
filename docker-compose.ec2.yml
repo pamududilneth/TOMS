@@ -1,0 +1,79 @@
+services:
+
+  backend:
+    build:
+      context: ./toms-backend
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    env_file:
+      - ${BACKEND_ENV_FILE:?Backend environment file required}
+
+    environment:
+      APP_ENV: ${APP_ENV:?Application environment required}
+      DATABASE_PATH: /app/data/toms.db
+      GOOGLE_OAUTH_CLIENT_SECRETS_FILE: /app/credentials/google-oauth-client.json
+      GOOGLE_OAUTH_TOKEN_FILE: /app/credentials/google-oauth-token.json
+
+    volumes:
+      - toms-data:/app/data
+      - toms-uploads:/app/uploads
+      - toms-exports:/app/exports
+      - ${CREDENTIALS_DIR:?Credentials directory required}:/app/credentials
+
+    expose:
+      - "8000"
+
+    mem_limit: 384m
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"
+      interval: 20s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.ec2
+
+      args:
+        VITE_API_BASE: /api
+        VITE_ENTRA_CLIENT_ID: ${VITE_ENTRA_CLIENT_ID:?Client ID required}
+        VITE_ENTRA_TENANT_ID: ${VITE_ENTRA_TENANT_ID:?Tenant ID required}
+
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:${WEB_PORT:?Web port required}:80"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    mem_limit: 96m
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+
+volumes:
+  toms-data:
+  toms-uploads:
+  toms-exports:

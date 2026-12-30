@@ -1,6 +1,13 @@
+import os
 import sqlite3
 
-conn = sqlite3.connect("toms.db")
+from dotenv import load_dotenv
+
+load_dotenv()
+
+DATABASE_PATH = os.getenv("DATABASE_PATH", "./toms.db")
+
+conn = sqlite3.connect(DATABASE_PATH)
 cur = conn.cursor()
 
 for table, column, col_type in [

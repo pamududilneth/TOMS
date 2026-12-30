@@ -1,0 +1,37 @@
+# Stage 1 - Build React application
+FROM node:24-slim AS build
+
+WORKDIR /app
+
+# Public frontend configuration
+ARG VITE_API_BASE=/api
+ARG VITE_ENTRA_CLIENT_ID
+ARG VITE_ENTRA_TENANT_ID
+
+ENV VITE_API_BASE=${VITE_API_BASE}
+ENV VITE_ENTRA_CLIENT_ID=${VITE_ENTRA_CLIENT_ID}
+ENV VITE_ENTRA_TENANT_ID=${VITE_ENTRA_TENANT_ID}
+
+# Install dependencies
+COPY package.json package-lock.json ./
+
+RUN npm ci
+
+# Copy frontend source
+COPY public ./public
+COPY src ./src
+COPY index.html ./
+COPY vite.config.js ./
+
+# Build production application
+RUN npm run build
+
+
+# Stage 2 - Serve React application
+FROM caddy:2-alpine
+
+COPY deployment/Caddyfile /etc/caddy/Caddyfile
+
+COPY --from=build /app/dist /srv
+
+EXPOSE 80

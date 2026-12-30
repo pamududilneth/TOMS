@@ -1,3 +1,57 @@
+# Node
 node_modules/
 dist/
+build/
+npm-debug.log*
+
+# Python backend
+toms-backend/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment files
 .env
+.env.*
+*.env
+
+# Git
+.git/
+.github/
+.gitignore
+
+# Credentials
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+token.json
+google-oauth-client.json
+google-oauth-token.json
+*service-account*.json
+
+# Database
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Runtime files
+uploads/
+exports/
+logs/
+*.log
+*.xlsx
+
+# Editors
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Documentation
+README.md
