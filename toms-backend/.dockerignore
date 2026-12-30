@@ -1,7 +1,47 @@
-venv/
+# Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+
+# Environment files
 .env
-toms.db
+.env.*
+
+# Database
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Credentials
+*.pem
+*.key
+credentials.json
+token.json
+google-oauth-client.json
+google-oauth-token.json
+*service-account*.json
+
+# Runtime data
 uploads/
+exports/
 data/
+logs/
+*.log
+*.xlsx
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

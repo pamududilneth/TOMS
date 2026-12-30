@@ -1,16 +1,45 @@
+import os
+
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+load_dotenv()
+
 from .database import Base, engine
-from .routers import incidents, stats, reference, breakdowns, auth, users
+from .routers import (
+    incidents,
+    stats,
+    reference,
+    breakdowns,
+    auth,
+    users
+)
+
+APP_ENV = os.getenv("APP_ENV", "local")
+
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "ALLOWED_ORIGINS",
+        "http://localhost,http://localhost:5173,http://127.0.0.1:5173"
+    ).split(",")
+    if origin.strip()
+]
 
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="TOMS API")
+app = FastAPI(
+    title="TOMS API",
+    version="1.0.0",
+    docs_url=None if APP_ENV == "production" else "/docs",
+    redoc_url=None if APP_ENV == "production" else "/redoc",
+    openapi_url=None if APP_ENV == "production" else "/openapi.json"
+)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost", "http://34.14.201.225"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
