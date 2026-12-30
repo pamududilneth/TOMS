@@ -25,7 +25,7 @@ function ClientShareSelect({ clients, selectedIds, onChange }) {
                         />
                         <span className="client-share-name">{client.name}</span>
                         {client.first_shared_at ? (
-                            <a /* 👈 THE MISSING TAG WAS ADDED HERE */
+                            <a
                                 href={client.share_link}
                                 target="_blank"
                                 rel="noreferrer"
