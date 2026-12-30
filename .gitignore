@@ -40,3 +40,51 @@ __pycache__/
 
 # Frontend env
 .env
+
+
+# Environment configurations
+.env
+.env.*
+*.env
+
+# Allow safe templates
+!.env.example
+!environment.example
+
+# Backend environment
+toms-backend/.env
+toms-backend/.env.*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Database
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Credentials
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+token.json
+google-oauth-client.json
+google-oauth-token.json
+*service-account*.json
+
+# Runtime directories
+toms-backend/uploads/
+toms-backend/exports/
+toms-backend/data/
+toms-backend/credentials/
+
+# Deployment secrets
+deployment/secrets/
+deployment/production.env
+deployment/development.env
